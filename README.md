@@ -1,4 +1,4 @@
-# 基于 MADDPG 的有界追逃博弈算法
+# 基于 MADDPG 的追逃博弈算法
 
 [MADDPG]的实现参考了论文 (https://arxiv.org/pdf/1706.02275.pdf).
 

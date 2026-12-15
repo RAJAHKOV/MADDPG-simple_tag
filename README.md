@@ -1,4 +1,4 @@
-# maddpg with PyTorch and PettingZoo
+# 基于 MADDPG 的有界追逃博弈算法
 
 [MADDPG]的实现参考了论文 (https://arxiv.org/pdf/1706.02275.pdf)
 本项目使用的环境是[multiagent-particle-envs](https://github.com/openai/multiagent-particle-envs),
@@ -6,7 +6,7 @@
 这些环境的历史版本由 [PettingZoo](https://github.com/Farama-Foundation/PettingZoo)维护.
 So this repository implement MADDPG using PyTorch and PettingZoo
 
-# Result
+# 结果
 
 |  configuration   | episodes                        | evaluation result                                    | running time(s)
 |  ----  |------------------------------------------------------|------------------------------------------------------|---|
@@ -21,7 +21,7 @@ So this repository implement MADDPG using PyTorch and PettingZoo
 
 
 
-## simple_tag 有界环境与测评
+# simple_tag 有界环境与测评
 
 `main.py`、`evaluate.py`、`evaluate_backup.py` 使用本地 `simple_tag_boundary.py`，无需修改安装的 MPE2。默认场地为 `[-1.5, 1.5] × [-1.5, 1.5]`，用 `--boundary-range R` 改为 `[-R, R] × [-R, R]`。边界按圆形物体外缘判断，中心坐标限制在 `[-R + size, R - size]`，保证整个物体处于场地内。固定障碍物在重置时也保证位于场地内。
 
@@ -53,7 +53,7 @@ python evaluate.py simple_tag_v3 1 --episode-num 100 --boundary-mode punish --bo
 
 新训练的参数写入结果目录的 `run_config.json`。评估的边界参数优先级为：显式命令行参数 > 该模型保存的训练设置 > 默认值。旧模型没有配置文件时默认使用 bounce、范围 1.5、惩罚 100；可显式指定覆盖。已有配置中的旧惩罚值会保留，评估时加 `--boundary-penalty 100` 即可覆盖。评估相机 `--camera-range` 必须不小于场地半宽。旧模型可以加载，建议重新训练以适应新的物理边界。
 
-### 三项测评指标（仅 simple_tag_v3）
+## 三项测评指标（仅 simple_tag_v3）
 
 捕获使用原环境的碰撞规则：逃跑者与任一追捕者的中心距离 **小于两者半径之和**。在每个完整环境步结束后检查，步数从 1 开始。每个逃跑者仅记首次捕获；之后脱离接触也不算逃逸。初始状态不单独计数，第一次动作后的状态作为第 1 步。
 
@@ -69,14 +69,9 @@ python evaluate.py simple_tag_v3 1 --episode-num 100 --boundary-mode punish --bo
 
 折现因子默认仍为 `gamma=0.95`。`python check_boundary_rewards.py` 可验证边界、奖励、统计和 PettingZoo 接口。需要兼容的运行依赖：NumPy、PyTorch、MPE2、PettingZoo、Gymnasium、pygame-ce、Matplotlib 和 Pillow；当前 MPE2 1.1.1 需要提供 `AgentSelector` 的较新 PettingZoo（例如 1.26.1）。
 
-## Branch Notice: Alternative Implementation
-
-The boundary constraint mechanisms discussed above represent the primary approach used in the `main` branch.
-
-To explore alternative technical routes, a separate independent development branch named **`dev-alternative`** was also created. It independently reproduces the MADDPG algorithm and implements a comparative study of boundary constraints (Soft Penalty vs. Hard Physical Rebound). Please switch to the `dev-alternative` branch to view its specific implementation and evaluation scripts (`main_rebound.py`, `main_penalty.py`).
-
 # reference
 
 - implementation of [openai](https://github.com/openai/maddpg)
 - implementation of [shariqiqbal2810](https://github.com/openai/maddpg)
 - [maddpg-mpe-pytorch](https://github.com/Git-123-Hub/maddpg-mpe-pytorch)
+- implementation of [Ronchy2000](https://github.com/Ronchy2000/Multi-agent-RL/tree/master/MADDPG_Continous)

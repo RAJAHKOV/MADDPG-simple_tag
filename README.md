@@ -1,10 +1,12 @@
 # 基于 MADDPG 的有界追逃博弈算法
 
-[MADDPG]的实现参考了论文 (https://arxiv.org/pdf/1706.02275.pdf)
+[MADDPG]的实现参考了论文 (https://arxiv.org/pdf/1706.02275.pdf).
+
 本项目使用的环境是[multiagent-particle-envs](https://github.com/openai/multiagent-particle-envs),
 
 这些环境的历史版本由 [PettingZoo](https://github.com/Farama-Foundation/PettingZoo)维护.
-So this repository implement MADDPG using PyTorch and PettingZoo
+
+本项目的实施依赖于Pytorch和PettingZoo.
 
 # 结果
 
@@ -19,7 +21,9 @@ So this repository implement MADDPG using PyTorch and PettingZoo
 | punish b=5  | 2000   | <img src="assets/f7.gif" width="250" height="250">| 309.73
 | punish b=5   | 5000 | <img src="assets/f8.gif" width="250" height="250"> | 921.23
 
+实验所需硬件环境:
 
+one RTX 5060 8GB
 
 # simple_tag 有界环境与测评
 

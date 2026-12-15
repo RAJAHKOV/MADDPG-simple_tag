@@ -1,6 +1,6 @@
 # 基于 MADDPG 的追逃博弈算法
 
-[完整链接](https://github.com/RAJAHKOV/MADDPG-simple_tag)
+完整链接:[https://github.com/RAJAHKOV/MADDPG-simple_tag](https://github.com/RAJAHKOV/MADDPG-simple_tag)
 
 [MADDPG]的实现参考了论文 (https://arxiv.org/pdf/1706.02275.pdf).
 

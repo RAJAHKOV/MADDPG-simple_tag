@@ -1,79 +1,24 @@
 # maddpg with PyTorch and PettingZoo
 
-The original version of [MADDPG](https://arxiv.org/pdf/1706.02275.pdf)
-use environment of  [multiagent-particle-envs](https://github.com/openai/multiagent-particle-envs),
-which has no longer been updated.
-A maintained version of these environments is provided
-by [PettingZoo](https://github.com/Farama-Foundation/PettingZoo).
+[MADDPG]的实现参考了论文 (https://arxiv.org/pdf/1706.02275.pdf)
+本项目使用的环境是[multiagent-particle-envs](https://github.com/openai/multiagent-particle-envs),
+
+这些环境的历史版本由 [PettingZoo](https://github.com/Farama-Foundation/PettingZoo)维护.
 So this repository implement MADDPG using PyTorch and PettingZoo
-
-# Usage
-
-training and evaluation is simple and straightforward, take `simple_tag` for example:
-
-```shell
-python main.py simple_tag_v3  # training; automatically prefer CUDA
-python evaluate.py simple_tag_v3 1  # evaluate result saved in folder 1
-```
-
-more details about arguments can be found in `main.py`, `evaluate.py`
-or simply run `python main.py --help`, `python evaluate.py --help`
-
-## GPU and CPU selection
-
-Use the existing Python environment with CUDA-enabled PyTorch and `mpe2` installed.
-The original `requirements.txt` lists legacy versions; do not reinstall it into
-the working environment for this updated code.
-
-```shell
-python main.py simple_adversary_v3 --device cuda
-python main.py simple_adversary_v3 --device cpu
-python evaluate.py simple_adversary_v3 1 --device cuda
-```
-
-The default `--device auto` selects CUDA when available and otherwise uses CPU.
-An explicitly requested CUDA device fails clearly if unavailable. The startup
-message shows the selected device and GPU name. All four networks per agent,
-sampled training batches, and observations for action selection use that device.
-Replay data remains in system RAM and only sampled batches move to the GPU.
-Saved actors can be loaded on CPU or GPU using the evaluation `--device` flag.
-Per-step action logging is disabled at the default INFO level to reduce disk I/O.
-
-The MPE environment simulation still runs on CPU. By default the first 50,000
-steps collect random actions without training, then updates occur every 100 steps.
-These small networks may therefore show brief GPU activity rather than continuous
-high utilization. View CUDA/Compute activity or use `nvidia-smi` when monitoring.
-
-For a short training check (writes a separate results folder):
-
-```shell
-python main.py simple_adversary_v3 --device cuda --episode_num 3 --episode_length 5 --random_steps 0 --learn_interval 1 --batch_size 4 --buffer_capacity 64
-```
-
-Restart the training process to use changed code. The saved `model.pt` contains
-actors for evaluation; it is not a full training-resume checkpoint.
 
 # Result
 
 |  configuration   | episodes                        | evaluation result                                    | running time(s)
 |  ----  |------------------------------------------------------|------------------------------------------------------|---|
-| baseline | 5000 | <img src="assets/f1.gif" width="250" height="250"> |346
-| bounce  | 5000  | <img src="assets/f2.gif" width="250" height="250"> | 435
-| punish k=0.5  | 5000| <img src="assets/f3.gif" width="250" height="250"> |408
-| punish k=1  | 5000 | <img src="assets/penalty1.gif" width="250" height="250"> | 429
-| punish k=5  | 5000 | <img src="assets/penalty5.gif" width="250" height="250">  | 427
-| punish k=10  | 5000  | <img src="assets/penalty10.gif" width="250" height="250"> | 415
-| punish b=5  | 2000   | <img src="assets/f7.gif" width="250" height="250">|208
-| punish b=5   | 5000 | <img src="assets/f8.gif" width="250" height="250"> |534
+| baseline | 5000 | <img src="assets/f1.gif" width="250" height="250"> | 981.95
+| bounce  | 5000  | <img src="assets/f2.gif" width="250" height="250"> | 991.00
+| punish k=0.5  | 5000| <img src="assets/f3.gif" width="250" height="250"> | 934.18
+| punish k=1  | 5000 | <img src="assets/penalty1.gif" width="250" height="250"> | 928.76
+| punish k=5  | 5000 | <img src="assets/penalty5.gif" width="250" height="250">  | 921.95
+| punish k=10  | 5000  | <img src="assets/penalty10.gif" width="250" height="250"> | 946.52
+| punish b=5  | 2000   | <img src="assets/f7.gif" width="250" height="250">| 309.73
+| punish b=5   | 5000 | <img src="assets/f8.gif" width="250" height="250"> | 921.23
 
-
-
-
-# reference
-
-- implementation of [openai](https://github.com/openai/maddpg)
-- implementation of [shariqiqbal2810](https://github.com/openai/maddpg)
-- [maddpg-mpe-pytorch](https://github.com/Git-123-Hub/maddpg-mpe-pytorch)
 
 
 ## simple_tag 有界环境与测评
@@ -129,3 +74,9 @@ python evaluate.py simple_tag_v3 1 --episode-num 100 --boundary-mode punish --bo
 The boundary constraint mechanisms discussed above represent the primary approach used in the `main` branch.
 
 To explore alternative technical routes, a separate independent development branch named **`dev-alternative`** was also created. It independently reproduces the MADDPG algorithm and implements a comparative study of boundary constraints (Soft Penalty vs. Hard Physical Rebound). Please switch to the `dev-alternative` branch to view its specific implementation and evaluation scripts (`main_rebound.py`, `main_penalty.py`).
+
+# reference
+
+- implementation of [openai](https://github.com/openai/maddpg)
+- implementation of [shariqiqbal2810](https://github.com/openai/maddpg)
+- [maddpg-mpe-pytorch](https://github.com/Git-123-Hub/maddpg-mpe-pytorch)
